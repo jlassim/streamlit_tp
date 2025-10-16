@@ -3,11 +3,13 @@ import numpy as np
 import os
 
 #Fonction pour charger le modèle sauvegardé
-def load_model(model_path="models/iris_model.pkl"):
+def load_model(model_path=None):
+    if model_path is None:
+        model_path = os.path.join(os.path.dirname(__file__), "models", "iris_model.pkl")
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"Le modèle n'existe pas à l'emplacement : {model_path}")
     model = joblib.load(model_path)
-    print(" Modèle chargé avec succès !")
+    print("Modèle chargé avec succès !")
     return model
 
 #Fonction pour faire une prédiction
